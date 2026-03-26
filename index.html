@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Employees Management</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <div class="container">
+        <header class="top-bar">
+            <div>
+                <h1>Employees Management</h1>
+                <p class="subtitle">Search, filter, sort, add, edit and export employees</p>
+            </div>
+
+            <div class="top-actions">
+                <button id="addBtn" class="btn btn-primary">Add</button>
+                <button id="clearBtn" class="btn btn-secondary">Clear</button>
+                <button id="excelBtn" class="btn btn-success">Excel</button>
+            </div>
+        </header>
+
+        <section class="filters-card">
+            <div class="filters-grid">
+                <div class="filter-group">
+                    <label for="searchName">Search full name</label>
+                    <input type="text" id="searchName" placeholder="Search by full name..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterJobTitle">Job title</label>
+                    <input type="text" id="filterJobTitle" placeholder="Filter by job title..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterDepartment">Department</label>
+                    <select id="filterDepartment">
+                        <option value="">All departments</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterAddress">Address</label>
+                    <input type="text" id="filterAddress" placeholder="Filter by address..." />
+                </div>
+
+                <div class="filter-group">
+                    <label for="filterTown">Town</label>
+                    <select id="filterTown">
+                        <option value="">All towns</option>
+                    </select>
+                </div>
+
+                <div class="filter-group">
+                    <label for="salaryFrom">Salary from</label>
+                    <input type="number" id="salaryFrom" placeholder="Min salary" />
+                </div>
+
+                <div class="filter-group">
+                    <label for="salaryTo">Salary to</label>
+                    <input type="number" id="salaryTo" placeholder="Max salary" />
+                </div>
+            </div>
+
+            <div class="salary-slider-box">
+                <div class="salary-slider-labels">
+                    <span>Salary range</span>
+                    <span id="salaryRangeText">0 - 0</span>
+                </div>
+
+                <div class="slider-row">
+                    <div class="slider-group">
+                        <label for="salaryMinSlider">Min</label>
+                        <input type="range" id="salaryMinSlider" min="0" max="0" value="0" />
+                    </div>
+
+                    <div class="slider-group">
+                        <label for="salaryMaxSlider">Max</label>
+                        <input type="range" id="salaryMaxSlider" min="0" max="0" value="0" />
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="table-card">
+            <div class="table-responsive">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th class="sortable" data-sort="full_name">Full Name</th>
+                            <th class="sortable" data-sort="job_title">Job Title</th>
+                            <th>Department</th>
+                            <th class="sortable" data-sort="salary">Salary</th>
+                            <th class="sortable" data-sort="address_text">Address</th>
+                            <th>Town</th>
+                            <th>Edit</th>
+                            <th>Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody id="employeesTableBody">
+                        <tr>
+                            <td colspan="9" class="empty-row">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination-bar">
+                <div id="paginationInfo">Page 1 / 1 | Showing 0 of 0</div>
+
+                <div class="pagination-controls">
+                    <button id="prevPageBtn" class="btn btn-secondary">Prev</button>
+                    <span id="pageIndicator">1 / 1</span>
+                    <button id="nextPageBtn" class="btn btn-secondary">Next</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modal -->
+    <div id="employeeModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add Employee</h2>
+                <button id="closeModalBtn" class="close-btn">&times;</button>
+            </div>
+
+            <form id="employeeForm">
+                <input type="hidden" id="employeeId" />
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="firstName">First name</label>
+                        <input type="text" id="firstName" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="middleName">Middle name</label>
+                        <input type="text" id="middleName" />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastName">Last name</label>
+                        <input type="text" id="lastName" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="jobTitle">Job title</label>
+                        <input type="text" id="jobTitle" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="departmentId">Department</label>
+                        <select id="departmentId" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="salary">Salary</label>
+                        <input type="number" id="salary" step="0.01" required />
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="addressId">Address</label>
+                        <select id="addressId" required></select>
+                    </div>
+
+                    <div class="form-group full-width">
+                        <label for="projectIds">Projects</label>
+                        <select id="projectIds" multiple size="6"></select>
+                        <small>Hold Ctrl to select multiple projects</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Save</button>
+                    <button type="button" id="cancelBtn" class="btn btn-secondary">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html> 
